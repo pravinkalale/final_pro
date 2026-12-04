@@ -1,4 +1,4 @@
-from django.shortcuts import render, HttpResponse
+from django.shortcuts import render, HttpResponse, redirect
 from . models import reg
 # Create your views here.
 
@@ -24,3 +24,12 @@ def formsave(request):
         return HttpResponse("Registered successfully")
     else:
         return HttpResponse("Something went wrong")
+    
+def viewdata(request):
+    data=reg.objects.all().order_by('-id')
+    return render (request, 'viewdata.html',{'data':data})
+
+def delete(request,id):
+    reg.objects.filter(id=id).delete()
+    
+    return redirect("/viewdata")

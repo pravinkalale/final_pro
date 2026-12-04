@@ -3,9 +3,11 @@ from django.urls import path,include
 
 from . import views 
 urlpatterns = [
-    path("",views.home),
-    path("about",views.about),
-    path("register",views.register),
-    path("formsave",views.formsave),
-    
+    path("",views.home, name="home"),
+    path("about",views.about, name="about"),
+    path("register",views.register, name="register"),
+    path("formsave",views.formsave, name="formsave"),
+    path("viewdata",views.viewdata),
+    path("delete/<int:id>",views.delete),   
 ]
+

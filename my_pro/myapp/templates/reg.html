@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    
 </head>
 <body>
+    {% include 'nav.html' %}
     <center>
-        <form action="formsave" method="post">
+        <h2>Registration form</h2>
+        <form action="formsave" method="post" style="border: 2px solid black; height: auto; width: auto; margin-top: 20px;">
             {% csrf_token %}
             <input type="text" name="fullname" placeholder="Enter your fullname">
             <br><br>
