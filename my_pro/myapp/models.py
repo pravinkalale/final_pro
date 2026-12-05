@@ -8,3 +8,6 @@ class reg(models.Model):
     password=models.CharField(max_length=30)
     contact=models.CharField(max_length=10)
     city=models.CharField(max_length=20,default="Pune")
+
+
+   

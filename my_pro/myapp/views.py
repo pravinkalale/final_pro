@@ -1,5 +1,5 @@
 from django.shortcuts import render, HttpResponse, redirect
-from . models import reg
+from . models import reg 
 # Create your views here.
 
 def home(request):
@@ -33,3 +33,20 @@ def delete(request,id):
     reg.objects.filter(id=id).delete()
     
     return redirect("/viewdata")
+
+
+def update(request,id):
+    data = reg.objects.get(id=id)
+    
+    if request.method == "POST":
+        data.fullname = request.POST.get('fullname')
+        data.email = request.POST.get('email')
+        data.password = request.POST.get('password')
+        data.contact = request.POST.get("contact")
+        data.city = request.POST.get("city")
+        
+        data.save()
+        
+        return redirect("/viewdata")
+    
+    return render(request, 'update.html', {'data':data})

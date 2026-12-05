@@ -4,13 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        body{
+            background-color: lightblue !important;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        h2{
+            text-align: center;
+            color: #2c3e50;
+            padding: 20px;
+        }
+        form {
+            width: 350px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        input{
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
     
 </head>
 <body>
     {% include 'nav.html' %}
     <center>
         <h2>Registration form</h2>
-        <form action="formsave" method="post" style="border: 2px solid black; height: auto; width: auto; margin-top: 20px;">
+        <form action="formsave" method="post">
             {% csrf_token %}
             <input type="text" name="fullname" placeholder="Enter your fullname">
             <br><br>

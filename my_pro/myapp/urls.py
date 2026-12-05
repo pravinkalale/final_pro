@@ -7,7 +7,8 @@ urlpatterns = [
     path("about",views.about, name="about"),
     path("register",views.register, name="register"),
     path("formsave",views.formsave, name="formsave"),
-    path("viewdata",views.viewdata),
-    path("delete/<int:id>",views.delete),   
+    path("viewdata",views.viewdata, name="viewdata"),
+    path("delete/<int:id>",views.delete, name="delete"),   
+    path("update/<int:id>",views.update, name="update"),
 ]
 
